@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 15% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 225 15% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 225 15% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 190 90% 50%;
+    --primary-foreground: 225 15% 5%;
+
+    --secondary: 225 15% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 225 12% 20%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 190 85% 45%;
+    --accent-foreground: 225 15% 5%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 225 12% 22%;
+    --input: 225 12% 18%;
+    --ring: 190 90% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --cinema-dark: 225 20% 5%;
+    --cinema-surface: 225 15% 10%;
+    --glow-primary: 190 100% 60%;
+    --glow-accent: 260 80% 65%;
+    --chat-bubble: 225 15% 16%;
+    --chat-bubble-own: 190 60% 25%;
+
+    --sidebar-background: 225 15% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 190 90% 50%;
+    --sidebar-primary-foreground: 225 15% 5%;
+    --sidebar-accent: 225 15% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 225 12% 22%;
+    --sidebar-ring: 190 90% 50%;
+  }
+
+  .dark {
+    --background: 225 15% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 225 15% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 225 15% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 190 90% 50%;
+    --primary-foreground: 225 15% 5%;
+
+    --secondary: 225 15% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 225 12% 20%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 190 85% 45%;
+    --accent-foreground: 225 15% 5%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 225 12% 22%;
+    --input: 225 12% 18%;
+    --ring: 190 90% 50%;
+
+    --sidebar-background: 225 15% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 190 90% 50%;
+    --sidebar-primary-foreground: 225 15% 5%;
+    --sidebar-accent: 225 15% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 225 12% 22%;
+    --sidebar-ring: 190 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.3),
+                0 0 40px hsl(var(--glow-primary) / 0.2);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glow-primary) / 0.6);
+  }
+
+  .cinema-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--cinema-dark)) 0%,
+      hsl(var(--cinema-surface)) 100%
+    );
+  }
+
+  .glass-surface {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(var(--glow-primary) / 0.5);
+    }
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  /* Danmaku scrolling animation */
+  @keyframes danmaku-scroll {
+    0% {
+      transform: translateX(100vw);
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+  }
+
+  .danmaku-scroll {
+    animation: danmaku-scroll linear forwards;
+    will-change: transform;
+  }
+}
