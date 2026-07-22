@@ -141,7 +141,7 @@ const Index = () => {
 
       {/* Footer */}
       <p className="text-xs text-muted-foreground mt-12 text-center animate-fade-in">
-        ​DEVELOPER / NEO               
+        GELİŞTİRİCİ / NEVER               
 
 
       </p>
